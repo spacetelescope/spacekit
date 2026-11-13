@@ -1,0 +1,47 @@
+h1, h2, h3, h4, h5, h6, p, a, span, pre, dt {
+    font-family: "JetBrains Mono", monospace;
+}
+
+p {
+    font-size: 16px;
+}
+
+/* Regular (400) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../webfonts/JetBrainsMono-Regular.woff2") format("woff2"),
+       url("../webfonts/JetBrainsMono-Regular.ttf") format("truetype");
+}
+
+/* Italic (400) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../webfonts/JetBrainsMono-Italic.woff2") format("woff2"),
+       url("../webfonts/JetBrainsMono-Italic.ttf") format("truetype");
+}
+
+/* Bold (700) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../webfonts/JetBrainsMono-Bold.woff2") format("woff2"),
+       url("../webfonts/JetBrainsMono-Bold.ttf") format("truetype");
+}
+
+/* Bold Italic (700) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../webfonts/JetBrainsMono-BoldItalic.woff2") format("woff2"),
+       url("../webfonts/JetBrainsMono-BoldItalic.ttf") format("truetype");
+}

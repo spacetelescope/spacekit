@@ -12,9 +12,9 @@ import sys
 # -- Path setup --------------------------------------------------------------
 def setup(app):
     try:
-        app.add_css_file("custom.css")
+        app.add_css_file("css/spkdocs.css")
     except AttributeError:
-        app.add_stylesheet("custom.css")
+        pass
 
 
 if sys.version_info >= (3, 11):
@@ -46,9 +46,9 @@ on_rtd = os.environ.get('READTHEDOCS', None) == 'True'
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3/", None),
-    "numpy": ("https://docs.scipy.org/doc/numpy/", None),
-    "scipy": ("https://docs.scipy.org/doc/scipy/reference/", None),
-    "matplotlib": ("https://matplotlib.org/", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "scipy": ("https://docs.scipy.org/doc/scipy/", None),
+    "matplotlib": ("https://matplotlib.org/stable/", None),
     "astropy": ("https://docs.astropy.org/en/stable/", None),
 }
 # Add any Sphinx extension module names here, as strings. They can be
@@ -182,8 +182,6 @@ pygments_style = "monokai"
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
-# html_theme = 'stsci_rtd_theme'
-# html_theme_path = [stsci_rtd_theme.get_html_theme_path()]
 html_theme = "furo"
 
 # The name for this set of Sphinx documents.  If None, it defaults to
