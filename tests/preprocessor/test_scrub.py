@@ -516,7 +516,7 @@ def test_target_id_grouping(jwst_cal_img_data, jwst_cal_spec_data, jwst_cal_tac_
     source_names = list(src_based.index)
     assert len(source_names) == 7
     assert list({s.split('_')[1] == 's000000001' for s in source_names}) == [True]
-    df.drop(source_names, axis=0, inplace=True)
+    df = df.drop(source_names, axis=0)
     df['dname'] = df.index
     df['tid'] = df['dname'].apply(lambda x: x.split('_')[1])
     tids = list(df['tid'].unique())

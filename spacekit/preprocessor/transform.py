@@ -406,7 +406,7 @@ class Transformer:
                 name = data.name
                 data = pd.DataFrame(data.values.reshape(1, -1), columns=list(data.index))
                 data["index"] = name
-                data.set_index("index", inplace=True)
+                data = data.set_index("index")
         return data
 
     def check_columns(self, ncols=None):
@@ -487,7 +487,7 @@ class Transformer:
         if self.cols is None:
             return None
         if isinstance(self.data, pd.DataFrame):
-            return self.data.drop(self.cols, axis=1, inplace=False)
+            return self.data.drop(self.cols, axis=1)
         elif isinstance(self.data, np.ndarray):
             allcols = list(range(self.data.shape[1]))
             cat_cols = [c for c in allcols if c not in self.cols]

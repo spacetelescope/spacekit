@@ -92,7 +92,7 @@ class Scrubber:
         if new is None:
             new = self.col_splitter()
         hc = dict(zip(old, new))
-        self.df.rename(hc, axis="columns", inplace=True)
+        self.df = self.df.rename(hc, axis="columns")
 
     def drop_nans(self, save_backup=True):
         if self.dropnans is True:
@@ -100,7 +100,7 @@ class Scrubber:
             self.log.info(f"{self.df.isna().sum()}")
             if self.df.isna().sum().values.any() > 0:
                 self.log.info("Dropping NaNs")
-            self.df.dropna(axis=0, inplace=True)
+            self.df = self.df.dropna(axis=0)
 
     def drop_and_set_cols(self, label_cols=None):
         if label_cols is None:
@@ -147,7 +147,7 @@ class Scrubber:
         df[index_col] = df.index
         df.to_csv(self.data_path, index=False)
         self.log.info(f"Data saved to: {self.data_path}")
-        df.drop(index_col, axis=1, inplace=True)
+        df = df.drop(index_col, axis=1)
 
 
 class HstSvmScrubber(Scrubber):
@@ -310,7 +310,7 @@ class HstSvmScrubber(Scrubber):
         add_cols = {"index", "detector", "point", "segment", "gaia"}
         df_idx = pd.DataFrame.from_dict(index, orient="index", columns=add_cols)
         self.df = data.join(df_idx, how="left")
-        self.df.set_index("index", inplace=True)
+        self.df = self.df.set_index("index")
         super().rename_cols(
             old=["visit", "n_exposures", "target"],
             new=["dataset", "numexp", "targname"],

@@ -1076,7 +1076,7 @@ class ComputeMulti(ComputeClassifier):
             false_pos = idx.loc[df_proba["y_pred"] > label]["ipsts"]
             if len(false_pos) > 0:
                 fp[str(label)] = false_pos
-        df_proba.set_index("ipsts", inplace=True, drop=True)
+        df_proba = df_proba.set_index("ipsts", drop=True)
         self.fnfp = {
             "pred_proba": df_proba.to_dict("split"),
             "conf_idx": conf_idx,

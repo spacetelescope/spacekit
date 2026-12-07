@@ -82,7 +82,7 @@ kfold = StratifiedKFold(n_splits=num_folds, shuffle=True)
 
 # sep targets and inputs
 y = df["label"]
-X = df.drop("label", axis=1, inplace=False)
+X = df.drop("label", axis=1)
 
 # Define per-fold score containers
 acc_per_fold = []

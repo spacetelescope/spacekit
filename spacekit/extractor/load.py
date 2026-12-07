@@ -131,7 +131,7 @@ def stratified_splits(df, target="label", v=0.85):
     print("Splitting Data ---> X-y ---> Train-Test-Val")
     seed = np.random.randint(1, 42)
     y = df[target]
-    X = df.drop(target, axis=1, inplace=False)
+    X = df.drop(target, axis=1)
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, shuffle=True, stratify=y, random_state=seed)
     X_val, y_val = np.asarray([]), np.asarray([])
     if v > 0:
@@ -401,13 +401,13 @@ class ImageIO:
     def split_df_from_arrays(self, train, test, val, target="label"):
         if self.data is None:
             return
-        X_train = self.data.loc[train[0]].drop(target, axis=1, inplace=False)
-        X_test = self.data.loc[test[0]].drop(target, axis=1, inplace=False)
+        X_train = self.data.loc[train[0]].drop(target, axis=1)
+        X_test = self.data.loc[test[0]].drop(target, axis=1)
         y_train = self.data.loc[train[0]][target]
         y_test = self.data.loc[test[0]][target]
         X_val, y_val = pd.DataFrame(), pd.DataFrame()
         if len(val[0]) > 0:
-            X_val = self.data.loc[val[0]].drop(target, axis=1, inplace=False)
+            X_val = self.data.loc[val[0]].drop(target, axis=1)
             y_val = self.data.loc[val[0]][target]
         X = (X_train, X_test, X_val)
         y = (y_train, y_test, y_val)
@@ -685,7 +685,7 @@ def save_dataframe(df, df_key, index_col="ipst"):
     df[index_col] = df.index
     df.to_csv(df_key, index=False)
     print(f"Dataframe saved as: {df_key}")
-    df.set_index(index_col, drop=True, inplace=True)
+    df = df.set_index(index_col, drop=True)
     return df
 
 
@@ -810,7 +810,7 @@ def load_multitype_data(input_path, index_names=None):
             if isinstance(outputs[key], pd.DataFrame):
                 setidx = [i for i in outputs[key].columns if i in index_names]
                 if setidx:
-                    outputs[key].set_index(setidx[0], inplace=True)
+                    outputs = outputs[key].set_index(setidx[0])
         elif sfx == "npy":
             outputs[key] = np.load(f)
         elif sfx == "txt":

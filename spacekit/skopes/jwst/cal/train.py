@@ -376,7 +376,7 @@ class JwstCalTrain:
         dm = pd.DataFrame.from_dict(self.metrics)
         dm["index"] = dm.index
         dm.to_csv(self.metrics_file, index=False)
-        self.dm = dm.drop("index", axis=1, inplace=True)
+        self.dm = dm.drop("index", axis=1)
 
     def main(self, stratify=False, custom_arch=None):
         """Main calling function used to run the full script of preprocessing, training,
@@ -398,7 +398,7 @@ class JwstCalTrain:
             self.compute_cache()
             self.data["Dataset"] = self.data.index
             self.data.to_csv(f"{DATA}/{self.exp_mode}-tts.csv", index=False)
-            self.data.drop("Dataset", axis=1, inplace=True)
+            self.data = self.data.drop("Dataset", axis=1)
         with open(f"{SUMMARY}/{self.exp_mode}-hyperparameters.txt", "w") as f:
             f.write(str(self))
 

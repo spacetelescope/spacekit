@@ -281,7 +281,7 @@ class DrawMosaics:
             else:
                 flagcols = [c for c in cat.columns if "Flags" in c]
             if len(flagcols) > 0:
-                flags = cat.loc[:, flagcols].fillna(100, axis=0, inplace=False).apply(min, axis=1)
+                flags = cat.loc[:, flagcols].fillna(100, axis=0).apply(min, axis=1)
                 if catalog == "point":
                     fcolor_ = flags.apply(self.point_flag_color)
                 elif catalog == "segment":

@@ -1480,7 +1480,7 @@ class K2SignalPlots(SignalPlots):
                 records[index] = np.asarray(signal, dtype="float64")
         df = pd.DataFrame.from_dict(records, orient="index")
         if ffillna is True:
-            df.ffill(axis=1, inplace=True)
+            df = df.ffill(axis=1)
         df.columns = ["FLUX." + str(c + 1) for c in df.columns]
         if isinstance(add_label, int):
             cols = list(df.columns)
@@ -1549,7 +1549,7 @@ if __name__ == "__main__":
     if example == "svm":
         # Drop extra columns in case raw / un-preprocessed dataset is loaded
         drops = ["category", "ra_targ", "dec_targ", "imgname"]
-        df.drop([c for c in drops if c in df.columns], axis=1, inplace=True)
+        df = df.drop([c for c in drops if c in df.columns], axis=1)
         svm = HstSvmPlots(df)
     else:
         print("More examples coming soon!")

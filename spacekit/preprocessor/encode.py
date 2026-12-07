@@ -39,12 +39,12 @@ def encode_booleans(df, cols, special=False, replace=False, rename="", verbose=F
         else:
             df_bool[enc_col] = df_bool[col].apply(lambda x: boolean_encoder(x))
     # merge back into original dataframe
-    df_bool.drop(cols, axis=1, inplace=True)
+    df_bool = df_bool.drop(cols, axis=1)
     df = pd.concat([df, df_bool], axis=1)
     if replace is True:
-        df.drop(cols, axis=1, inplace=True)
+        df = df.drop(cols, axis=1)
         if not rename:  # make encoded colnames same as the originals
-            df.rename(dict(zip(encoded_cols, cols)), axis=1, inplace=True)
+            df = df.rename(dict(zip(encoded_cols, cols)), axis=1)
             encoded_cols = cols
     return df
 
@@ -216,14 +216,14 @@ class CategoricalEncoder:
     def rejoin_original(self):
         encoded = list(self.encodings.values())
         originals = list(self.encodings.keys())
-        self.df.drop(originals, axis=1, inplace=True)
+        self.df = self.df.drop(originals, axis=1)
         self.df = self.data.join(self.df, how="left")
         if self.verbose:
             self.display_encoding()
         if self.drop is True:
-            self.df.drop(originals, axis=1, inplace=True)
+            self.df = self.df.drop(originals, axis=1)
         if self.rename is True:
-            self.df.rename(dict(zip(encoded, originals)), axis=1, inplace=True)
+            self.df = self.df.rename(dict(zip(encoded, originals)), axis=1)
 
     def _encode_features(self):
         """Encodes input features matching column names assigned to the object's ``encodings`` keys.
@@ -406,7 +406,7 @@ class HstSvmEncoder(CategoricalEncoder):
             if c in ckeys:
                 CAT[idx] = ckeys[c]
         df_cat = pd.DataFrame.from_dict(CAT, orient="index", columns=["category"])
-        self.df.drop("category", axis=1, inplace=True)
+        self.df = self.df.drop("category", axis=1)
         self.df = self.df.join(df_cat, how="left")
         return self.df
 
