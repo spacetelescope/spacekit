@@ -674,7 +674,7 @@ class JwstCalIngest:
                 else:
                     self.rem[exp] = self.raw[exp].copy()
                 n = self.df.loc[(self.df.dag.isin(self.l3_dags)) & (self.df.expmode == exp)]["expmode"].size
-                self.data = self.data[exp].drop(self.rem[exp].index, axis=0)
+                self.data[exp] = self.data[exp].drop(self.rem[exp].index, axis=0)
                 self.raw = self.raw[exp].drop(self.rem[exp].index, axis=0)
                 if n > 0:
                     self.log.info(f"[{exp}] L3 matched: {len(self.data[exp])} | {np.round((len(self.data[exp]) / n) * 100)}%")

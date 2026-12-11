@@ -326,6 +326,7 @@ KEYPAIR_DATA = {
         "MASK1550": 4,
         "MASKLYOT": 4,
         "SLITLESSPRISM": 5,
+        "SLITLESSPRISM_IP": 5,
         "SUB": 6,  # all sub
         "SUB1024B": 6,
         "SUB128": 6,
